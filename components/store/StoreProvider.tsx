@@ -3,8 +3,7 @@
 import { createContext, useCallback, useContext, useMemo, useState } from "react";
 import { createPersistedStore, usePersisted } from "@/lib/persisted";
 import { isCart, newOrderId, summarizeCart, type Cart } from "@/lib/cart";
-import type { Category } from "@/lib/products";
-import { MAX_QTY } from "@/lib/site";
+import { maxQty, type Category } from "@/lib/products";
 
 export type CheckoutStep = "cart" | "details" | "sent";
 
@@ -30,9 +29,11 @@ function useStoreState() {
 
   const setQty = useCallback((id: string, qty: number) => {
     cartStore.set((prev) => {
-      const next = { ...prev };
-      if (qty <= 0) delete next[id];
-      else next[id] = Math.min(qty, MAX_QTY);
+      // Drop pieces that are no longer in the shop (from a bag saved earlier).
+      const next = Object.fromEntries(Object.entries(prev).filter(([k]) => maxQty(k) > 0));
+      const capped = Math.min(qty, maxQty(id));
+      if (capped <= 0) delete next[id];
+      else next[id] = capped;
       return next;
     });
   }, []);

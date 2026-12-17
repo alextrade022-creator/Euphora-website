@@ -6,10 +6,7 @@ const COLUMNS = [
   {
     title: "Shop",
     links: [
-      { href: "/#shop", label: "Earrings" },
-      { href: "/#shop", label: "Rings" },
       { href: "/#shop", label: "Necklaces" },
-      { href: "/#shop", label: "Bracelets" },
     ],
   },
   {

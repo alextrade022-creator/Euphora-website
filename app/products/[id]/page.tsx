@@ -29,6 +29,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[id]"
     "@context": "https://schema.org",
     "@type": "Product",
     name: p.name,
+    sku: p.code,
     description: p.description,
     image: productImage(p.id),
     category: p.cat,
@@ -37,7 +38,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[id]"
       "@type": "Offer",
       priceCurrency: "INR",
       price: p.price,
-      availability: "https://schema.org/InStock",
+      availability: p.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
     },
   };
 

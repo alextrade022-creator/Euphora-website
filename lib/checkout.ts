@@ -80,7 +80,7 @@ export function orderMessage({
     "Order ID: " + orderId,
     "",
     "*Items*",
-    ...lines.map((l, i) => `${i + 1}. ${l.name} × ${l.qty} — ${formatINR(l.total)}`),
+    ...lines.map((l, i) => `${i + 1}. ${l.name} (${l.code}) × ${l.qty} — ${formatINR(l.total)}`),
     "",
     "Subtotal: " + formatINR(subtotal),
     "Shipping: " + (shipping ? formatINR(shipping) : "Free"),

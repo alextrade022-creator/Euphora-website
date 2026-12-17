@@ -24,7 +24,7 @@ npm run dev                  # http://localhost:3000
 
 ### How it's set up for Vercel
 
-- **Fully static:** the home page and all 16 product pages (`/products/[id]`) are prerendered at build time (`generateStaticParams` + `ensureStatic = "navigation"`) and served from Vercel's CDN. No serverless function runs on a normal page view.
+- **Fully static:** the home page and every product page (`/products/[id]`) are prerendered at build time (`generateStaticParams` + `ensureStatic = "navigation"`) and served from Vercel's CDN. No serverless function runs on a normal page view.
 - **Images:** originals live in `public/images/`, and `next/image` serves resized AVIF/WebP per device through Vercel Image Optimization (cached 31 days).
 - **Fonts:** Marcellus and Urbanist are self-hosted by `next/font`, so no runtime request goes to Google.
 - **`vercel.json`:** Next.js framework preset, `npm ci` install, Mumbai region (`bom1`), security headers, and cache headers for `/images` and `/videos`.
@@ -36,13 +36,13 @@ npm run dev                  # http://localhost:3000
 app/                    routes: layout, home, products/[id], not-found, sitemap, robots, icon
 components/
   layout/               Header, Footer, WhatsApp button, Toast
-  home/                 Hero, Bestsellers, ProductCard, Categories, Reviews, Faq, Newsletter, Sections
+  home/                 Hero, Bestsellers, ProductCard, Reviews, Faq, Newsletter, Sections
   product/ProductView   product page (gallery, accordions, related, sticky buy bar)
   cart/CartDrawer       bag → delivery details → WhatsApp checkout
   store/StoreProvider   cart (saved in localStorage), wishlist, category filter, drawer, toasts
   ui/                   icons, headings, wishlist button
 lib/
-  products.ts           ← edit products, prices, descriptions here
+  products.ts           ← edit products, codes, prices, stock, descriptions here
   content.ts            ← perks, FAQs, care text, Instagram reels
   site.ts               ← WhatsApp number, hero variant, shipping rules
   checkout.ts           checkout fields, validation, WhatsApp order message
@@ -50,7 +50,7 @@ app/globals.css         Tailwind theme: brand colours, fonts, spacing (all styli
 public/images/          products/, lifestyle/, brand/
 ```
 
-**Add a product:** add a `.jpg` to `public/images/products/` and an entry to `PRODUCTS` in `lib/products.ts` with the same `id`.
+**Add a product:** add a `.jpg` to `public/images/products/` and an entry to `PRODUCTS` in `lib/products.ts` with the same `id`. `mrp` is the actual price (shown struck through), `price` is the discounted price, `code` is your product code (shown on the product page and in WhatsApp orders) and `stock` is how many a customer can order. **Remove a product:** delete its entry and its photo. A sold-out piece: remove its entry.
 **Add Instagram reels:** put `.mp4` files in `public/videos/` and set `src` on the entries in `REELS` (`lib/content.ts`).
 **Switch the hero:** set `HERO_VARIANT` in `lib/site.ts` to `"poster"`.
 

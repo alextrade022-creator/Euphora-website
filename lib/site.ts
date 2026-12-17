@@ -24,7 +24,6 @@ export const SHOW_ANNOUNCEMENT = true;
 
 export const FREE_SHIPPING_AT = 999;
 export const SHIPPING_FEE = 49;
-export const MAX_QTY = 10;
 
 export function whatsappLink(message: string) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;

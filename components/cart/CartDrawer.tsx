@@ -205,14 +205,16 @@ function BagStep() {
             <div className="flex min-w-0 flex-col gap-1.5">
               <div className="font-display text-lg text-maroon">{ln.name}</div>
               <div className="text-[13px] text-taupe">
-                {ln.meta} · {formatINR(ln.price)} each
+                {ln.code} · {formatINR(ln.price)}{ln.stock > 1 ? " each" : ""}
               </div>
               <div className="mt-1.5 flex items-center gap-3.5">
-                <QtyStepper
-                  qty={ln.qty}
-                  onDec={() => setQty(ln.id, ln.qty - 1)}
-                  onInc={() => setQty(ln.id, ln.qty + 1)}
-                />
+                {ln.stock > 1 && (
+                  <QtyStepper
+                    qty={ln.qty}
+                    onDec={() => setQty(ln.id, ln.qty - 1)}
+                    onInc={() => setQty(ln.id, ln.qty + 1)}
+                  />
+                )}
                 <button
                   type="button"
                   onClick={() => setQty(ln.id, 0)}

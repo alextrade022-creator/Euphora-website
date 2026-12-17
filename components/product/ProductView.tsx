@@ -8,8 +8,8 @@ import { useStore } from "@/components/store/StoreProvider";
 import { WishButton } from "@/components/ui/WishButton";
 import { DropIcon, RingIcon, ShieldIcon, Sparkle } from "@/components/ui/icons";
 import { CARE_STEPS, PRODUCT_DETAILS } from "@/lib/content";
-import { discountPercent, productImage, stockLeft, type Product } from "@/lib/products";
-import { formatINR, MAX_QTY } from "@/lib/site";
+import { discountPercent, productImage, type Product } from "@/lib/products";
+import { formatINR } from "@/lib/site";
 
 const VIEWS = [
   { label: "Full view", zoom: false },
@@ -17,7 +17,7 @@ const VIEWS = [
 ];
 
 export function ProductView({ product: p, related }: { product: Product; related: Product[] }) {
-  const { addToCart, buyNow, toast, setCategory } = useStore();
+  const { cart, addToCart, buyNow, toast, setCategory, openCart } = useStore();
   const [imgIdx, setImgIdx] = useState(0);
   const [qty, setQty] = useState(1);
   const [openAcc, setOpenAcc] = useState("desc");
@@ -26,10 +26,15 @@ export function ProductView({ product: p, related }: { product: Product; related
   const off = `${discountPercent(p)}% OFF`;
   const src = productImage(p.id);
   const focusStyle = { "--fx": p.focus } as React.CSSProperties;
+  const inBag = cart[p.id] ?? 0;
+  const full = inBag >= p.stock;
   const addToBag = () => {
-    addToCart(p.id, qty);
-    toast(`${qty} × ${p.name} added to your bag`);
+    if (full) return openCart();
+    const n = Math.min(qty, p.stock - inBag);
+    addToCart(p.id, n);
+    toast(`${n > 1 ? `${n} × ` : ""}${p.name} added to your bag`);
   };
+  const bagLabel = full ? "In your bag · view" : "Add to bag";
   const toggleImg = () => setImgIdx((i) => (i ? 0 : 1));
 
   const accordions = [
@@ -114,6 +119,7 @@ export function ProductView({ product: p, related }: { product: Product; related
                 {p.name}
               </h1>
               <div className="text-[15px] text-taupe">{p.meta}</div>
+              <div className="text-[13px] tracking-[.08em] text-mute">Code: {p.code}</div>
             </div>
 
             <div className="flex flex-wrap items-baseline gap-3">
@@ -125,25 +131,27 @@ export function ProductView({ product: p, related }: { product: Product; related
 
             <div className="flex items-center gap-2.5 text-[15px] text-cocoa">
               <span className="h-2.5 w-2.5 rounded-full bg-flame shadow-[0_0_0_5px_var(--color-ember)]" />
-              Only {stockLeft(p)} left in stock
+              Only {p.stock} left in stock
             </div>
 
             <div className="flex flex-wrap gap-3">
-              <div className="flex items-center rounded-full border border-stone bg-white">
-                <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Decrease" className="h-[52px] w-12 border-0 bg-transparent text-xl text-maroon">
-                  −
-                </button>
-                <span className="min-w-7 text-center text-base font-semibold text-maroon">{qty}</span>
-                <button type="button" onClick={() => setQty((q) => Math.min(MAX_QTY, q + 1))} aria-label="Increase" className="h-[52px] w-12 border-0 bg-transparent text-xl text-maroon">
-                  +
-                </button>
-              </div>
+              {p.stock > 1 && (
+                <div className="flex items-center rounded-full border border-stone bg-white">
+                  <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Decrease" className="h-[52px] w-12 border-0 bg-transparent text-xl text-maroon">
+                    −
+                  </button>
+                  <span className="min-w-7 text-center text-base font-semibold text-maroon">{qty}</span>
+                  <button type="button" onClick={() => setQty((q) => Math.min(p.stock, q + 1))} aria-label="Increase" className="h-[52px] w-12 border-0 bg-transparent text-xl text-maroon">
+                    +
+                  </button>
+                </div>
+              )}
               <button
                 type="button"
                 onClick={addToBag}
                 className="h-[54px] min-w-[200px] flex-1 rounded-full border-0 bg-maroon text-base font-medium tracking-[.06em] text-cream hover:bg-rust"
               >
-                Add to bag
+                {bagLabel}
               </button>
               <WishButton productId={p.id} size={18} className="h-[54px] w-[54px] border border-stone bg-white" />
             </div>
@@ -217,7 +225,7 @@ export function ProductView({ product: p, related }: { product: Product; related
           onClick={addToBag}
           className="h-12 flex-none whitespace-nowrap rounded-full border-0 bg-maroon px-5 text-[15px] sm:px-7 font-medium tracking-[.06em] text-cream hover:bg-rust"
         >
-          Add to bag
+          {bagLabel}
         </button>
       </div>
 

@@ -8,8 +8,9 @@ import { discountPercent, productImage, type Product } from "@/lib/products";
 import { formatINR } from "@/lib/site";
 
 export function ProductCard({ product: p }: { product: Product }) {
-  const { cart, addToCart, toast } = useStore();
+  const { cart, addToCart, toast, openCart } = useStore();
   const qty = cart[p.id] ?? 0;
+  const full = qty >= p.stock;
   const href = `/products/${p.id}`;
 
   return (
@@ -51,6 +52,7 @@ export function ProductCard({ product: p }: { product: Product }) {
       <button
         type="button"
         onClick={() => {
+          if (full) return openCart();
           addToCart(p.id);
           toast(`${p.name} added to your bag`);
         }}
@@ -58,7 +60,7 @@ export function ProductCard({ product: p }: { product: Product }) {
           qty ? "bg-blush" : "bg-transparent"
         }`}
       >
-        {qty ? `In bag · ${qty}  — add another` : "Add to bag"}
+        {full ? "In your bag · view bag" : qty ? `In bag · ${qty} — add another` : "Add to bag"}
       </button>
     </div>
   );

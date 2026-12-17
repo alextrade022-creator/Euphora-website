@@ -15,8 +15,9 @@ export function isCart(value: unknown): value is Cart {
 }
 
 export function summarizeCart(cart: Cart) {
-  const lines: CartLine[] = PRODUCTS.filter((p) => cart[p.id]).map((p) => {
-    const qty = cart[p.id];
+  // Capped at stock, so a bag saved before stock changed can't over-order.
+  const lines: CartLine[] = PRODUCTS.filter((p) => cart[p.id] && p.stock > 0).map((p) => {
+    const qty = Math.min(cart[p.id], p.stock);
     return { ...p, qty, total: p.price * qty, mrpTotal: p.mrp * qty };
   });
   const count = lines.reduce((a, l) => a + l.qty, 0);

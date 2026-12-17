@@ -1,5 +1,3 @@
-import type { Category } from "./products";
-
 export const PERKS = [
   "Waterproof & sweat‑proof",
   "Won’t tarnish or fade",
@@ -14,13 +12,6 @@ export const LAYERS = [
 ];
 
 export const EVERYDAY_TEST = ["Shower ✓", "Gym ✓", "Sea ✓", "Perfume ✓", "Sleep ✓"];
-
-export const COLLECTIONS: { label: Exclude<Category, "All">; img: string }[] = [
-  { label: "Earrings", img: "bow-earrings" },
-  { label: "Rings", img: "chevron-ring" },
-  { label: "Necklaces", img: "citrine-pendant" },
-  { label: "Bracelets", img: "lattice-bracelet" },
-];
 
 /**
  * Instagram reels for the "Worn in real life" section.
@@ -39,7 +30,7 @@ export const FAQS = [
   { q: "Will it really not tarnish?", a: "Yes. Our pieces are 316L stainless steel with an 18K gold PVD finish and a clear protective seal. They are made to keep their colour through daily wear, water and sweat — and they are covered by our 6‑month shine guarantee." },
   { q: "Can I shower and swim with it?", a: "Absolutely. Fresh water, sea water and chlorinated pools are all fine. Just rinse with clean water and pat dry when you can." },
   { q: "Is it safe for sensitive skin?", a: "Every piece is nickel‑free and hypoallergenic, so it is gentle enough to wear all day, every day." },
-  { q: "What is your return policy?", a: "Unworn pieces can be returned within 7 days of delivery. Earrings are non‑returnable for hygiene reasons." },
+  { q: "What is your return policy?", a: "Unworn pieces can be returned within 7 days of delivery." },
 ];
 
 export const PRODUCT_DETAILS = [
