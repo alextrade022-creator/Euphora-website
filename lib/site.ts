@@ -6,7 +6,7 @@
 
 /** Country code + number, digits only, e.g. 919876543210. */
 export const WHATSAPP_NUMBER = (
-  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "919999999999"
+  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "918547384218"
 ).replace(/\D/g, "");
 
 /** Canonical URL used for metadata, sitemap and robots. */
