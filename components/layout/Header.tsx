@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { useStore } from "@/components/store/StoreProvider";
-import { SHOW_ANNOUNCEMENT } from "@/lib/site";
+import { FREE_SHIPPING_AT, formatINR, SHOW_ANNOUNCEMENT } from "@/lib/site";
 import logoRust from "@/public/images/brand/logo-rust.png";
 
 const NAV = [
@@ -23,7 +23,7 @@ export function Header() {
     <>
       {SHOW_ANNOUNCEMENT && (
         <div className="bg-maroon px-4 py-2.5 text-center text-[13px] tracking-[.08em] text-sand">
-          Free shipping across India on orders above ₹999 &nbsp;·&nbsp; 6‑month shine guarantee
+          Free shipping across India on orders of {formatINR(FREE_SHIPPING_AT)} and above
         </div>
       )}
 

@@ -22,8 +22,8 @@ export const HERO_VARIANT: "split" | "poster" = "split";
 /** Show the thin announcement bar above the header. */
 export const SHOW_ANNOUNCEMENT = true;
 
-export const FREE_SHIPPING_AT = 999;
-export const SHIPPING_FEE = 49;
+export const FREE_SHIPPING_AT = 599;
+export const SHIPPING_FEE = 60;
 
 export function whatsappLink(message: string) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;

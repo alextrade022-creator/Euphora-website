@@ -14,7 +14,6 @@ const COLUMNS = [
     links: [
       { href: "/#care", label: "Care guide" },
       { href: "/#care", label: "Shipping & returns" },
-      { href: "/#care", label: "Shine guarantee" },
       { href: "/", label: "Contact" },
     ],
   },

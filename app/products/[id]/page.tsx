@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: PageProps<"/products/[id]">):
   if (!p) return {};
   return {
     title: p.name,
-    description: `${p.description} ${p.meta}. Anti-tarnish, waterproof 18K gold PVD.`,
+    description: `${p.description} ${p.meta}. Anti-tarnish and waterproof.`,
     alternates: { canonical: `/products/${p.id}` },
     openGraph: { title: `${p.name} · Euphora`, images: [{ url: productImage(p.id), alt: p.name }] },
   };

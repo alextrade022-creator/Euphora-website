@@ -14,12 +14,12 @@ const marcellus = Marcellus({ weight: "400", subsets: ["latin"], variable: "--fo
 const urbanist = Urbanist({ weight: ["300", "400", "500", "600"], subsets: ["latin"], variable: "--font-urbanist" });
 
 const description =
-  "Waterproof, sweat-proof, anti-tarnish jewellery in 18K gold PVD on 316L stainless steel. Made for everyday — order on WhatsApp, cash on delivery across India.";
+  "Waterproof, sweat-proof, anti-tarnish jewellery in gold PVD on 316L stainless steel. Made for everyday — order on WhatsApp, cash on delivery across India.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Euphora — Gold that stays gold",
+    default: "Euphora — Made for everyday",
     template: "%s · Euphora",
   },
   description,
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Euphora",
     locale: "en_IN",
-    title: "Euphora — Gold that stays gold",
+    title: "Euphora — Made for everyday",
     description,
     images: [{ url: "/images/lifestyle/hero-billboard.jpg", width: 2400, height: 1800, alt: "Euphora" }],
   },

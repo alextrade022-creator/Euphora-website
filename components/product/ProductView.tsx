@@ -6,10 +6,10 @@ import { useState, useSyncExternalStore } from "react";
 import { WhatsAppFab } from "@/components/layout/WhatsAppFab";
 import { useStore } from "@/components/store/StoreProvider";
 import { WishButton } from "@/components/ui/WishButton";
-import { DropIcon, RingIcon, ShieldIcon, Sparkle } from "@/components/ui/icons";
+import { DropIcon, RingIcon, ShieldIcon } from "@/components/ui/icons";
 import { CARE_STEPS, PRODUCT_DETAILS } from "@/lib/content";
 import { discountPercent, productImage, type Product } from "@/lib/products";
-import { formatINR } from "@/lib/site";
+import { FREE_SHIPPING_AT, formatINR, SHIPPING_FEE } from "@/lib/site";
 
 const VIEWS = [
   { label: "Full view", zoom: false },
@@ -46,7 +46,7 @@ export function ProductView({ product: p, related }: { product: Product; related
     {
       key: "delivery",
       title: "Delivery estimate",
-      body: `${delivery ? `Order today, delivered between ${delivery}.` : "Order today, delivered in 3–7 days."}\nFree shipping on orders above ₹999 — ₹49 otherwise.\nOrders are confirmed on WhatsApp; cash on delivery available.`,
+      body: `${delivery ? `Order today, delivered between ${delivery}.` : "Order today, delivered in 3–7 days."}\nFree shipping on orders of ${formatINR(FREE_SHIPPING_AT)} and above — ${formatINR(SHIPPING_FEE)} otherwise.\nOrders are confirmed on WhatsApp; cash on delivery available.`,
     },
     { key: "care", title: "How to care", body: CARE_STEPS.join("\n") },
   ];
@@ -167,7 +167,6 @@ export function ProductView({ product: p, related }: { product: Product; related
             <div className="grid grid-cols-2 gap-x-5 gap-y-3.5 border-y border-line py-5">
               <Feature icon={<ShieldIcon />}>Anti‑tarnish</Feature>
               <Feature icon={<RingIcon />}>316L stainless steel</Feature>
-              <Feature icon={<Sparkle size={22} className="fill-none stroke-rust stroke-[1.3]" />}>18K gold PVD</Feature>
               <Feature icon={<DropIcon />}>Waterproof</Feature>
             </div>
 

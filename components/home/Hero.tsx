@@ -21,7 +21,7 @@ function SplitHero() {
           Anti‑tarnish fine jewellery
         </div>
         <h1 className="m-0 font-display text-[clamp(44px,6.4vw,92px)] leading-none font-normal tracking-[-.01em] text-balance text-maroon">
-          Gold that stays gold.
+          Made for everyday.
         </h1>
         <p className="m-0 max-w-[30em] text-[clamp(17px,1.5vw,20px)] leading-relaxed text-pretty text-cocoa">
           Shower in it. Sweat in it. Sleep in it. Euphora pieces are sealed against water, perfume and time — so the
@@ -67,11 +67,11 @@ function PosterHero() {
       <div className="absolute inset-0 bg-linear-to-b from-maroon/0 from-35% to-maroon/88" />
       <div className="relative mx-auto flex w-full max-w-site flex-wrap items-end justify-between gap-8 px-gutter py-[clamp(32px,5vw,72px)]">
         <h1 className="m-0 max-w-[9em] font-display text-[clamp(48px,8vw,120px)] leading-[.95] font-normal text-cream">
-          Gold that stays gold.
+          Made for everyday.
         </h1>
         <div className="flex max-w-[360px] flex-col gap-5">
           <p className="m-0 text-lg leading-relaxed text-sand">
-            Waterproof, sweat‑proof, anti‑tarnish jewellery — made for everyday.
+            Waterproof, sweat‑proof, anti‑tarnish jewellery.
           </p>
           <Link href="/#shop" className={`${pill} self-start bg-sand text-maroon hover:bg-white`}>
             Shop bestsellers
