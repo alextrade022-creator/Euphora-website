@@ -1,14 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
+import { CATEGORIES } from "@/lib/products";
 import logoCream from "@/public/images/brand/logo-cream.png";
+import { CategoryLink } from "./CategoryLink";
 
 const COLUMNS = [
-  {
-    title: "Shop",
-    links: [
-      { href: "/#shop", label: "Necklaces" },
-    ],
-  },
   {
     title: "Help",
     links: [
@@ -36,6 +32,12 @@ export function Footer() {
           <p className="m-0 max-w-[26em] text-[15px] leading-relaxed">
             Anti‑tarnish, waterproof jewellery for the days you don&apos;t want to think about it.
           </p>
+        </div>
+        <div className="flex flex-col gap-3 text-[15px]">
+          <div className="mb-1 text-xs uppercase tracking-[.2em] text-peach">Shop</div>
+          {CATEGORIES.slice(1).map((c) => (
+            <CategoryLink key={c} category={c} className="text-mist hover:text-white" />
+          ))}
         </div>
         {COLUMNS.map((col) => (
           <div key={col.title} className="flex flex-col gap-3 text-[15px]">

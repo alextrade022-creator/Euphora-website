@@ -19,6 +19,7 @@ export type Product = {
 };
 
 export const PRODUCTS: Product[] = [
+  // Necklaces
   { id: "red-tulip-necklace", code: "EU04", name: "Red Tulip Necklace", price: 179, mrp: 299, stock: 1, cat: "Necklaces", focus: "54% 70%", meta: "Necklace · red & green stones", description: "A tiny tulip of red and green stones on a fine gold chain — a little pop of colour for every day." },
   { id: "heart-b-stone-necklace", code: "EU031", name: "Heart B Stone Necklace", price: 239, mrp: 399, stock: 1, cat: "Necklaces", focus: "54% 71%", meta: "Necklace · stone‑set heart", description: "A geometric, stepped heart of polished gold bars with rows of sparkling stones." },
   { id: "floral-pattern-necklace", code: "EU030", name: "Floral Pattern Necklace", price: 239, mrp: 399, stock: 1, cat: "Necklaces", focus: "54% 66%", meta: "Necklace · five gold flowers", description: "Five little gold flowers, each with a sparkling stone at its centre, across a fine cable chain." },
@@ -36,6 +37,28 @@ export const PRODUCTS: Product[] = [
   { id: "heart-stone-necklace", code: "EU016", name: "Heart Stone Necklace", price: 239, mrp: 399, stock: 1, cat: "Necklaces", focus: "53% 68%", meta: "Necklace · open pavé heart", description: "An open, tilted heart outlined in sparkling stones, on a fine cable chain." },
   { id: "pink-tulip-chain", code: "EU006", name: "Pink Tulip Chain", price: 179, mrp: 299, stock: 1, cat: "Necklaces", focus: "54% 69%", meta: "Necklace · pink & green stones", description: "A tiny tulip with a soft pink stone and green leaves, on a fine gold chain." },
   { id: "square-necklace", code: "EU020", name: "Square Necklace", price: 199, mrp: 299, stock: 1, cat: "Necklaces", focus: "54% 69%", meta: "Necklace · emerald‑cut stone", description: "A rectangular emerald‑cut stone set sideways in a sleek gold bezel." },
+
+  // Bracelets
+  { id: "stone-ring-bracelet", code: "EU037", name: "Stone Ring Bracelet", price: 249, mrp: 399, stock: 1, cat: "Bracelets", focus: "53% 66%", meta: "Hand chain · ring & bracelet", description: "A fine chain that runs from wrist to finger, joining a bracelet and a ring with a line of bezel‑set stones." },
+  { id: "hanging-heart-bracelet", code: "EU003", name: "Hanging Heart Bracelet", price: 269, mrp: 399, stock: 1, cat: "Bracelets", focus: "49% 78%", meta: "Bracelet · heart charms", description: "Gold beads and little hanging charms — gold hearts, sparkling drops and a pearly white heart at the centre." },
+  { id: "pastel-mix-floral-bracelet", code: "EU026", name: "Pastel Mix Floral Bracelet", price: 219, mrp: 299, stock: 1, cat: "Bracelets", focus: "50% 75%", meta: "Bracelet · pastel stones", description: "A sparkling stone flower on a curving gold vine, with tiny leaves in soft lilac, pink and lemon." },
+  { id: "snake-chain", code: "EU019", name: "Snake Chain", price: 159, mrp: 199, stock: 1, cat: "Bracelets", focus: "50% 76%", meta: "Bracelet · flat snake chain", description: "A smooth, flat snake chain that sits close to the wrist — simple shine, easy to stack." },
+  { id: "heart-and-stone-bracelet", code: "EU018", name: "Heart and Stone Bracelet", price: 249, mrp: 359, stock: 1, cat: "Bracelets", focus: "50% 77%", meta: "Bracelet · heart charm", description: "Half a line of sparkling stones, half a beaded gold chain, with a stone‑set heart hanging where they meet." },
+  { id: "white-pearl-bracelet", code: "EU025", name: "White Pearl Bracelet", price: 199, mrp: 299, stock: 1, cat: "Bracelets", focus: "50% 75%", meta: "Bracelet · pearls & beads", description: "Two white pearls on a fine gold chain, with little amber and green beads in between." },
+  { id: "charms-watch-bracelet", code: "EU007", name: "Charms Watch Bracelet", price: 329, mrp: 399, stock: 1, cat: "Bracelets", focus: "51% 77%", meta: "Bracelet · seaside charms", description: "A gold link bracelet in a watch‑strap style, hung with starfish, a seashell and a bright red cherry." },
+  // Bangles
+  { id: "square-stone-adjustable-bangle", code: "EU034", name: "Square Stone Adjustable Bangle", price: 319, mrp: 399, stock: 1, cat: "Bangles", focus: "50% 74%", meta: "Bangle · adjustable", description: "Square stones alternating with polished gold squares on a twisted‑cable bangle." },
+  { id: "white-stone-adjustable-bangle", code: "EU035", name: "White Stone Adjustable Bangle", price: 269, mrp: 299, stock: 1, cat: "Bangles", focus: "51% 74%", meta: "Bangle · adjustable", description: "A single emerald‑cut white stone on a twisted‑cable bangle with an adjustable chain." },
+  { id: "reddish-pink-adjustable-bangle", code: "EU036", name: "Reddish Pink Adjustable Bangle", price: 269, mrp: 299, stock: 1, cat: "Bangles", focus: "51% 75%", meta: "Bangle · adjustable", description: "A rich reddish‑pink stone on a twisted‑cable bangle with an adjustable chain." },
+  // Rings
+  { id: "cc-stone-ring", code: "EU008", name: "CC Stone Ring", price: 149, mrp: 199, stock: 1, cat: "Rings", focus: "54% 42%", meta: "Ring · stone‑framed link", description: "A linked gold band with a stone‑framed centre and an interlocking C motif." },
+  { id: "green-pink-floral-ring", code: "EU010", name: "Green Pink Floral Ring", price: 149, mrp: 199, stock: 1, cat: "Rings", focus: "50% 42%", meta: "Ring · enamel flowers", description: "Soft pink and white enamel flowers between deep green leaves, all the way round." },
+  { id: "v-stoned-ring", code: "EU013", name: "V Stoned Ring", price: 149, mrp: 199, stock: 1, cat: "Rings", focus: "51% 45%", meta: "Ring · pavé V", description: "A slim pavé V that flatters every finger and stacks beautifully with plain bands." },
+  { id: "x-stoned-ring", code: "EU012", name: "X Stoned Ring", price: 149, mrp: 199, stock: 1, cat: "Rings", focus: "50% 44%", meta: "Ring · crossover", description: "Two bands that cross over — one polished gold, one lined with sparkling stones." },
+  { id: "bamboo-ring", code: "EU033", name: "Bamboo Ring", price: 169, mrp: 199, stock: 1, cat: "Rings", focus: "49% 44%", meta: "Ring · bamboo band", description: "A slim gold band shaped like a bamboo stem — minimal and easy to wear every day." },
+  { id: "engagement-ring", code: "EU011", name: "Engagement Ring", price: 149, mrp: 199, stock: 1, cat: "Rings", focus: "50% 44%", meta: "Ring · double band", description: "A round bezel‑set stone on a gold band, paired with a fine band of tiny stones." },
+  { id: "promise-ring", code: "EU032", name: "Promise Ring", price: 169, mrp: 199, stock: 1, cat: "Rings", focus: "50% 44%", meta: "Ring · solitaire", description: "One round stone in a smooth gold bezel on a thin band — small, simple and meaningful." },
+  { id: "pin-stoned-ring", code: "EU009", name: "Pin Stoned Ring", price: 149, mrp: 199, stock: 1, cat: "Rings", focus: "51% 43%", meta: "Ring · safety‑pin design", description: "A double gold band with a stone‑set safety‑pin across the front." },
 ];
 
 /** "All" plus every category that has products, in first‑seen order. */
